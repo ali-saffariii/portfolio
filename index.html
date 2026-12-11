@@ -1885,7 +1885,14 @@ footer .meta { opacity: .28; }
 .card-grid .project { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
 .card-grid .project:nth-child(3n) { border-right: 0; }
 .card-grid .project-img-col { order: -1; display: flex !important; padding: 28px 28px 0; }
-.card-grid .art-plate, .card-grid .app-thumb { aspect-ratio: 4/3; }
+/* images keep their own ratio (no cropping); the frame hugs the image */
+.card-grid .art-plate { aspect-ratio: auto; }
+.card-grid .art-plate > img:not(.plate-extra-img) { width: 100% !important; height: auto !important; object-fit: contain !important; display: block; }
+.card-grid .art-plate > svg { height: auto !important; aspect-ratio: 4/3; }
+.card-grid .app-thumb { aspect-ratio: 4/3; }            /* placeholder ratio until the screenshot loads */
+.card-grid .app-thumb.has-shot { aspect-ratio: auto; }
+.card-grid .app-shot { position: relative; inset: auto; width: 100%; height: auto; object-fit: contain; }
+.app-thumb.has-shot .app-ph { display: none; }
 .card-grid .project-num-col { border: 0; padding: 22px 28px 0; display: block; }
 .card-grid .project-num { writing-mode: horizontal-tb; transform: none; font-size: 10px; }
 .card-grid .project-info { border: 0; padding: 10px 28px 30px; gap: 0; flex: 1; justify-content: flex-start; }
@@ -1896,14 +1903,22 @@ footer .meta { opacity: .28; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-grid .project:nth-child(3n) { border-right: 1px solid var(--rule); }
   .card-grid .project:nth-child(2n) { border-right: 0; }
+  .card-grid .project:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .card-grid .project:last-child:nth-child(odd) :is(.app-thumb, .art-plate) { max-width: 640px; }
 }
 @media (max-width: 640px) {
-  .card-grid { grid-template-columns: 1fr; }
-  .card-grid .project { border-right: 0 !important; }
-  .card-grid .project-img-col { padding: 0; }
-  .card-grid .project-num-col { padding: 18px 20px 0; }
-  .card-grid .project-info { padding: 8px 20px 26px; }
-  .card-grid .project-title { font-size: 11vw; }
+  /* phones: 2 compact columns, image framed with breathing room (not edge-to-edge) */
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid .project { min-width: 0; }
+  .card-grid .project-img-col { padding: 12px 12px 0; }
+  .card-grid .art-plate, .card-grid .app-thumb { border: 1px solid var(--rule); }
+  .card-grid .project-num-col { padding: 12px 12px 0; }
+  .card-grid .project-num { font-size: 9px; letter-spacing: .12em; }
+  .card-grid .project-info { padding: 6px 12px 16px; }
+  .card-grid .project-cat { font-size: 7.5px; letter-spacing: .14em; margin-bottom: 6px; }
+  .card-grid .project-title { font-size: clamp(17px, 5.6vw, 26px); line-height: .95; overflow-wrap: anywhere; }
+  .card-grid .plate-label, .card-grid .plate-click-hint, .card-grid .plate-img-count { display: none; }
+  .app-ph { font-size: clamp(16px, 5vw, 26px); padding: 10px; }
 }
 
 /* ═══ WORK DETAIL VIEW ═══ */
@@ -2137,7 +2152,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">A World</span><img class="app-shot" src="a%20world.webp" alt="A World" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_01.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">A World</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="a%20world.webp" alt="A World" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_01.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 02 · edit year / category / texts here -->
@@ -2155,7 +2170,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">AFTERGLOW</span><img class="app-shot" src="afterglow.webp" alt="AFTERGLOW" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_02.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">AFTERGLOW</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="afterglow.webp" alt="AFTERGLOW" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_02.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 03 · edit year / category / texts here -->
@@ -2173,7 +2188,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">DOTS</span><img class="app-shot" src="dots.webp" alt="DOTS" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_03.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">DOTS</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="dots.webp" alt="DOTS" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_03.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 04 · edit year / category / texts here -->
@@ -2191,7 +2206,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">GAMETOY</span><img class="app-shot" src="Gametoy.webp" alt="GAMETOY" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_04.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">GAMETOY</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="Gametoy.webp" alt="GAMETOY" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_04.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 05 · edit year / category / texts here -->
@@ -2209,7 +2224,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">Hum Hud</span><img class="app-shot" src="hum%20hud.webp" alt="Hum Hud" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_05.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Hum Hud</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="hum%20hud.webp" alt="Hum Hud" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_05.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 06 · edit year / category / texts here -->
@@ -2227,7 +2242,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">KARDANO</span><img class="app-shot" src="Kardano.webp" alt="KARDANO" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_06.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">KARDANO</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="Kardano.webp" alt="KARDANO" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_06.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 07 · edit year / category / texts here -->
@@ -2245,7 +2260,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">Mono Music</span><img class="app-shot" src="MONO%20music.webp" alt="Mono Music" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_07.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Mono Music</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="MONO%20music.webp" alt="Mono Music" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_07.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 08 · edit year / category / texts here -->
@@ -2263,7 +2278,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">Personal Os</span><img class="app-shot" src="personal%20os.webp" alt="Personal Os" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_08.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Personal Os</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="personal%20os.webp" alt="Personal Os" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_08.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 09 · edit year / category / texts here -->
@@ -2281,7 +2296,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">PORTFOLIO</span><img class="app-shot" src="portfolio.webp" alt="PORTFOLIO" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_09.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">PORTFOLIO</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="portfolio.webp" alt="PORTFOLIO" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_09.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 10 · edit year / category / texts here -->
@@ -2299,7 +2314,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">Ready Offline</span><img class="app-shot" src="ready%20offline.webp" alt="Ready Offline" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_10.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Ready Offline</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="ready%20offline.webp" alt="Ready Offline" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_10.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 11 · edit year / category / texts here -->
@@ -2317,7 +2332,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><span class="app-ph">VOICE</span><img class="app-shot" src="voice.webp" alt="VOICE" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_11.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">VOICE</span><img class="app-shot" onload="this.parentNode.classList.add('has-shot')" src="voice.webp" alt="VOICE" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_11.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   </div>
