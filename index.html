@@ -1865,8 +1865,8 @@ footer .meta { opacity: .28; }
 .project[data-file] { cursor: none; }
 .app-thumb { width: 100%; aspect-ratio: 3/2; position: relative; overflow: hidden; border: 1px solid var(--rule); background: #0a0a0a; transition: transform .8s cubic-bezier(.16,1,.3,1); }
 .project:hover .app-thumb { transform: scale(1.025); }
-.app-thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 853px; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .6s; background: #000; }
-.app-thumb iframe.on { opacity: 1; }
+.app-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
+.app-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: var(--disp); font-size: clamp(28px, 4vw, 56px); line-height: .95; letter-spacing: .02em; color: rgba(242,240,235,.16); background: repeating-linear-gradient(0deg, transparent 0 39px, rgba(242,240,235,.04) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(242,240,235,.04) 39px 40px), #0a0a0a; }
 .app-thumb .plate-corner, .app-thumb .plate-corner-bl, .app-thumb .plate-label, .app-thumb .plate-click-hint { z-index: 2; pointer-events: none; }
 .project:hover .app-thumb .plate-click-hint { color: rgba(242,240,235,.45); }
 .project:hover .app-thumb .plate-label { color: rgba(242,240,235,.4); }
@@ -2137,7 +2137,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="A WORLD" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_01.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">A World</span><img class="app-shot" src="thumbs/a-world.jpg" alt="A World" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_01.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 02 · edit year / category / texts here -->
@@ -2155,7 +2155,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="AFTERGLOW" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_02.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">AFTERGLOW</span><img class="app-shot" src="thumbs/afterglow.jpg" alt="AFTERGLOW" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_02.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 03 · edit year / category / texts here -->
@@ -2173,7 +2173,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="DOTS" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_03.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">DOTS</span><img class="app-shot" src="thumbs/dots.jpg" alt="DOTS" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_03.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 04 · edit year / category / texts here -->
@@ -2191,7 +2191,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="GAMETOY" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_04.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">GAMETOY</span><img class="app-shot" src="thumbs/gametoy.jpg" alt="GAMETOY" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_04.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 05 · edit year / category / texts here -->
@@ -2209,7 +2209,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="HUM HUD" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_05.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Hum Hud</span><img class="app-shot" src="thumbs/hum-hud.jpg" alt="Hum Hud" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_05.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 06 · edit year / category / texts here -->
@@ -2227,7 +2227,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="KARDANO" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_06.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">KARDANO</span><img class="app-shot" src="thumbs/kardano.jpg" alt="KARDANO" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_06.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 07 · edit year / category / texts here -->
@@ -2245,7 +2245,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="MONO MUSIC" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_07.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Mono Music</span><img class="app-shot" src="thumbs/mono-music.jpg" alt="Mono Music" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_07.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 08 · edit year / category / texts here -->
@@ -2263,7 +2263,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="PERSONAL OS" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_08.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Personal Os</span><img class="app-shot" src="thumbs/personal-os.jpg" alt="Personal Os" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_08.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 09 · edit year / category / texts here -->
@@ -2281,7 +2281,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="PORTFOLIO" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_09.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">PORTFOLIO</span><img class="app-shot" src="thumbs/portfolio.jpg" alt="PORTFOLIO" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_09.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 10 · edit year / category / texts here -->
@@ -2299,7 +2299,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="READY OFFLINE" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_10.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">Ready Offline</span><img class="app-shot" src="thumbs/ready-offline.jpg" alt="Ready Offline" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_10.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   <!-- App 11 · edit year / category / texts here -->
@@ -2317,7 +2317,7 @@ footer .meta { opacity: .28; }
       </div>
     </div>
     <div class="project-img-col">
-      <div class="app-thumb"><iframe tabindex="-1" loading="lazy" title="VOICE" sandbox="allow-scripts allow-same-origin"></iframe><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_11.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
+      <div class="app-thumb"><span class="app-ph">VOICE</span><img class="app-shot" src="thumbs/voice.jpg" alt="VOICE" loading="lazy" decoding="async" onerror="this.remove()"><div class="plate-corner"></div><div class="plate-corner-bl"></div><span class="plate-label">APP_11.HTML</span><span class="plate-click-hint">LAUNCH ↗</span></div>
     </div>
   </article>
   </div>
@@ -3617,27 +3617,14 @@ document.querySelectorAll('.project').forEach(p => {
 })();
 
 /* ─────────────────────────────────
-   APPS — lazy live previews + fullscreen viewer
+   APPS — static thumbnails; the app loads only on click
 ───────────────────────────────── */
 (function () {
   const cards = document.querySelectorAll('.project[data-file]');
   const modal = document.getElementById('app-modal');
   const frame = document.getElementById('am-frame');
   const src = c => encodeURI(c.dataset.file);
-  function fit(c) {
-    const t = c.querySelector('.app-thumb');
-    c.querySelector('iframe').style.transform = 'scale(' + (t.clientWidth / 1280) + ')';
-  }
-  const ro = new ResizeObserver(es => es.forEach(e => fit(e.target.closest('.project'))));
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const f = e.target.querySelector('iframe');
-    f.addEventListener('load', () => f.classList.add('on'), { once: true });
-    f.src = src(e.target);
-    io.unobserve(e.target);
-  }), { rootMargin: '300px' });
   cards.forEach(c => {
-    ro.observe(c.querySelector('.app-thumb')); fit(c); io.observe(c);
     c.addEventListener('click', () => {
       document.getElementById('am-title').textContent = c.dataset.title;
       document.getElementById('am-open').href = src(c);
