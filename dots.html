@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHOTOGRAPHY // COMPUTATIONAL APERTURE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #080808;
+            color: #e5e5e5;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            selection-background-color: #fff;
+            selection-color: #000;
+        }
+
+        /* Fixed Minimal Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .brand h1 {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #fff;
+        }
+
+        /* Hero / Dynamic Aperture Area */
+        .viewport-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+            cursor: pointer;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* HUD / Telemetry Details */
+        .hud-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            font-size: 0.65rem;
+            color: #555;
+            line-height: 1.6;
+            pointer-events: none;
+            letter-spacing: 1px;
+        }
+
+        .hud-overlay span {
+            color: #aaa;
+        }
+
+        /* Modal / Information Overlay */
+        .overlay-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            padding: 90px 20px 40px 20px;
+            overflow-y: auto;
+        }
+
+        .overlay-page.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .content-block {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .content-block h2 {
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #fff;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .content-block p {
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            z-index: 210;
+            background: #080808;
+            padding: 5px 10px;
+            border: 1px solid #333;
+        }
+
+        /* Photo Placeholders Grid */
+        .photo-gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-holder {
+            border: 1px dashed #444;
+            background: #111;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .photo-holder:hover {
+            border-color: #fff;
+            background: #181818;
+        }
+
+        .photo-holder .holder-title {
+            font-size: 0.85rem;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .photo-holder .holder-sub {
+            font-size: 0.65rem;
+            color: #777;
+        }
+
+        /* Lightbox Overlay for 3 Images */
+        .lightbox-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 80px 20px 40px 20px;
+            overflow-y: auto;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-title {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .three-images-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .img-item {
+            width: 100%;
+            height: 250px;
+            border: 1px solid #333;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            .hud-overlay {
+                bottom: 15px;
+                left: 15px;
+                font-size: 0.55rem;
+            }
+
+            .photo-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .three-images-container {
+                grid-template-columns: 1fr;
+            }
+
+            .img-item {
+                height: 200px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>ALEXANDER VANCE</h1>
+            <p>COMPUTATIONAL PHOTOGRAPHY & ENTROPY</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-btn" data-target="gallery-modal">Aperture</a></li>
+                <li><a href="#" class="nav-btn" data-target="manifesto">Manifesto</a></li>
+                <li><a href="#" class="nav-btn" data-target="about">About & Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Dynamic Aperture Viewport -->
+    <div class="viewport-container">
+        <canvas id="apertureCanvas"></canvas>
+        <div class="hud-overlay">
+            STATUS: <span id="hudStatus">SEARCHING FOCUS</span><br>
+            FOCAL PLANE: <span id="hudCoords">X: 000 | Y: 000</span><br>
+            ENTROPY INDEX: <span id="hudEntropy">0.00</span>
+        </div>
+    </div>
+
+    <!-- Gallery Overlay Page -->
+    <div id="gallery-modal" class="overlay-page">
+        <span class="close-btn">[ CLOSE ]</span>
+        <div class="content-block">
+            <h2>EXPOSURE / GALLERY OVERLAY</h2>
+            <p>CLICK ANY PLACEHOLDER TO VIEW THE 3 CONTAINED PHOTOGRAPHS.</p>
+            
+            <div class="photo-gallery-grid">
+                <!-- PlaceHolder 1 -->
+                <div class="photo-holder" onclick="openLightbox('lightbox-1')">
+                    <div class="holder-title">[ PLACEHOLDER 01 ]</div>
+                    <div class="holder-sub">CLICK TO VIEW 3 PHOTOS (SERIES A)</div>
+                </div>
+
+                <!-- PlaceHolder 2 -->
+                <div class="photo-holder" onclick="openLightbox('lightbox-2')">
+                    <div class="holder-title">[ PLACEHOLDER 02 ]</div>
+                    <div class="holder-sub">CLICK TO VIEW 3 PHOTOS (SERIES B)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Placeholder 1 (3 Images) -->
+    <div id="lightbox-1" class="lightbox-modal">
+        <span class="close-btn" onclick="closeLightbox('lightbox-1')">[ CLOSE ]</span>
+        <div class="lightbox-title">SERIES A // 3 CAPTURED FRAMES</div>
+        <div class="three-images-container">
+            <div class="img-item">
+                <!-- جای آدرس عکس اول: <img src="URL" alt=""> -->
+                <span>[ PHOTO 1.1 ]</span>
+            </div>
+            <div class="img-item">
+                <span>[ PHOTO 1.2 ]</span>
+            </div>
+            <div class="img-item">
+                <span>[ PHOTO 1.3 ]</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Placeholder 2 (3 Images) -->
+    <div id="lightbox-2" class="lightbox-modal">
+        <span class="close-btn" onclick="closeLightbox('lightbox-2')">[ CLOSE ]</span>
+        <div class="lightbox-title">SERIES B // 3 CAPTURED FRAMES</div>
+        <div class="three-images-container">
+            <div class="img-item">
+                <span>[ PHOTO 2.1 ]</span>
+            </div>
+            <div class="img-item">
+                <span>[ PHOTO 2.2 ]</span>
+            </div>
+            <div class="img-item">
+                <span>[ PHOTO 2.3 ]</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manifesto Overlay -->
+    <div id="manifesto" class="overlay-page">
+        <span class="close-btn">[ CLOSE ]</span>
+        <div class="content-block">
+            <h2>THE ALGORITHMIC APERTURE</h2>
+            <p>Photography is traditionally viewed as the freezing of light onto a physical medium. However, in a digital reality, an image is not static—it is an array of mathematical coordinates waiting to be reconstructed.</p>
+            <p>This portfolio treats every photograph as a system of entropy. When observed, the particles align; when left unobserved, the image dissolves back into chaotic noise. Code here is not just a layout tool, but the medium of exposure itself.</p>
+        </div>
+    </div>
+
+    <!-- About & Contact Overlay -->
+    <div id="about" class="overlay-page">
+        <span class="close-btn">[ CLOSE ]</span>
+        <div class="content-block">
+            <h2>BIOGRAPHY & CONTACT</h2>
+            <p>Alexander Vance (b. 1988) works at the intersection of large-format film photography and algorithmic graphics processing. His projects explore urban isolation, architectural geometry, and high-frequency light interaction.</p>
+            <br>
+            <p><strong>REPRESENTATION & INQUIRIES:</strong></p>
+            <p>Email: studio@vance-photography.com<br>
+            Location: New York / Tokyo</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('apertureCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Telemetry HUD Elements
+        const hudCoords = document.getElementById('hudCoords');
+        const hudEntropy = document.getElementById('hudEntropy');
+        const hudStatus = document.getElementById('hudStatus');
+
+        let width, height;
+        let particles = [];
+        const particleCount = 3500;
+        
+        let mouse = { x: -1000, y: -1000, active: false };
+
+        // Resize Canvas dynamically
+        function resize() {
+            width = canvas.width = window.innerWidth * 0.85;
+            height = canvas.height = window.innerHeight * 0.75;
+            initParticles();
+        }
+
+        // Particle Math Class
+        class Particle {
+            constructor() {
+                this.targetX = (Math.random() - 0.5) * (width * 0.6) + width / 2;
+                this.targetY = (Math.random() - 0.5) * (height * 0.6) + height / 2;
+                
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                
+                this.size = Math.random() * 2 + 1;
+                this.baseAlpha = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let dist = Math.sqrt(dx * dx + dy * dy);
+                let focusRadius = 150;
+
+                if (dist < focusRadius) {
+                    let force = (focusRadius - dist) / focusRadius;
+                    let angle = Math.atan2(dy, dx);
+                    
+                    this.x += Math.cos(angle) * force * 5;
+                    this.y += Math.sin(angle) * force * 5;
+                } else {
+                    this.x += (this.targetX - this.x) * 0.02 + (Math.random() - 0.5) * 0.5;
+                    this.y += (this.targetY - this.y) * 0.02 + (Math.random() - 0.5) * 0.5;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(240, 240, 240, ${this.baseAlpha})`;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(8, 8, 8, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+
+            let totalEntropy = 0;
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+                totalEntropy += Math.abs(p.x - p.targetX);
+            });
+
+            if (mouse.active) {
+                hudCoords.textContent = `X: ${Math.round(mouse.x)} | Y: ${Math.round(mouse.y)}`;
+                let currentEntropy = (totalEntropy / (particleCount * 100)).toFixed(2);
+                hudEntropy.textContent = currentEntropy;
+                
+                if (currentEntropy < 0.8) {
+                    hudStatus.textContent = "FOCUSED // RESOLVING IMAGE";
+                    hudStatus.style.color = "#fff";
+                } else {
+                    hudStatus.textContent = "SEARCHING FOCUS";
+                    hudStatus.style.color = "#888";
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Pointer / Touch Coordinates Helper
+        function updateCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            mouse.x = clientX - rect.left;
+            mouse.y = clientY - rect.top;
+            mouse.active = true;
+        }
+
+        // Mouse Events
+        canvas.addEventListener('mousemove', updateCoordinates);
+        canvas.addEventListener('mouseleave', () => {
+            mouse.x = -1000;
+            mouse.y = -1000;
+            mouse.active = false;
+            hudStatus.textContent = "IDLE // STANDBY";
+            hudStatus.style.color = "#555";
+        });
+
+        // Touch Events for Mobile support
+        canvas.addEventListener('touchstart', (e) => {
+            updateCoordinates(e);
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+            updateCoordinates(e);
+        }, { passive: true });
+
+        // Open Gallery on Canvas Click
+        canvas.addEventListener('click', () => {
+            openOverlay('gallery-modal');
+        });
+
+        // UI Overlay Navigation Logic
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const overlayPages = document.querySelectorAll('.overlay-page');
+        const closeBtns = document.querySelectorAll('.overlay-page .close-btn');
+
+        function openOverlay(id) {
+            overlayPages.forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById(id);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = btn.getAttribute('data-target');
+                openOverlay(target);
+            });
+        });
+
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                overlayPages.forEach(page => page.classList.remove('active'));
+            });
+        });
+
+        // Lightbox Functions for 3 Photos
+        function openLightbox(id) {
+            const lb = document.getElementById(id);
+            if(lb) lb.classList.add('active');
+        }
+
+        function closeLightbox(id) {
+            const lb = document.getElementById(id);
+            if(lb) lb.classList.remove('active');
+        }
+
+        // Init
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+    </script>
+</body>
+</html>
